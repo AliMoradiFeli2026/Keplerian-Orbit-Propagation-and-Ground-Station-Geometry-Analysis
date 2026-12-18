@@ -1,0 +1,123 @@
+# Keplerian Orbit Propagation and Ground-Station Geometry Analysis
+
+## 1. Project Overview
+
+This project presents a MATLAB-based simulation of an Earth-orbiting spacecraft using Keplerian orbital mechanics. It focuses on orbital propagation, coordinate transformations, Earth-fixed ground-track visualization, and topocentric coordinate analysis relative to a ground station.
+
+The simulation propagates the spacecraft along an elliptical orbit and represents its position in different reference frames to investigate the relationship between orbital motion and ground-station geometry.
+
+## 2. Project Objectives
+
+- Propagate an elliptical Keplerian orbit using Kepler's equation.
+- Transform spacecraft position vectors from the Perifocal (PQW) frame to the Earth-Centered Inertial (ECI) frame.
+- Transform spacecraft coordinates into an Earth-fixed reference frame.
+- Calculate the spacecraft ground track in terms of latitude and longitude.
+- Transform spacecraft position into the local East-North-Up (ENU) coordinate system of a ground station.
+- Visualize orbital motion and spacecraft-ground-station geometry.
+
+## 3. Mathematical Model and Methodology
+
+### 3.1 Keplerian Orbit Propagation
+
+The spacecraft is assumed to follow an elliptical Keplerian orbit around Earth under the two-body gravitational model.
+
+The mean motion is calculated as:
+
+\[
+n=\sqrt{\frac{\mu}{a^3}}
+\]
+
+The mean anomaly is:
+
+\[
+M=nt
+\]
+
+Kepler's equation is solved iteratively using the Newton-Raphson method:
+
+\[
+E-e\sin E=M
+\]
+
+where \(E\) is the eccentric anomaly and \(e\) is the orbital eccentricity.
+
+The true anomaly and orbital radius are subsequently calculated to obtain the spacecraft position in the Perifocal frame.
+
+### 3.2 Coordinate Transformations
+
+The spacecraft position is transformed from the Perifocal (PQW) frame into the Earth-Centered Inertial (ECI) frame using rotation matrices based on:
+
+- Right Ascension of the Ascending Node (RAAN)
+- Inclination
+- Argument of Periapsis
+
+The ECI position is then transformed into an Earth-fixed frame by accounting for Earth's rotation.
+
+### 3.3 Ground-Track Analysis
+
+The Earth-fixed spacecraft position is used to calculate geocentric latitude and longitude, allowing visualization of the spacecraft ground track over time.
+
+### 3.4 Topocentric Coordinate Transformation
+
+A ground station is defined by its latitude and longitude. Its position is calculated using a spherical Earth approximation.
+
+The spacecraft position relative to the ground station is transformed into the local East-North-Up (ENU) coordinate system.
+
+This provides a local representation of spacecraft motion relative to the ground station.
+
+## 4. Simulation Parameters
+
+| Parameter | Value |
+|---|---:|
+| Earth's gravitational parameter | 398600.4418 km³/s² |
+| Earth's mean equatorial radius | 6378.137 km |
+| Semi-major axis | 8000 km |
+| Eccentricity | 0.01 |
+| Inclination | 35° |
+| Argument of periapsis | 20° |
+| RAAN | 300° |
+| Simulation duration | 10 orbital periods |
+| Number of simulation samples | 5000 |
+| Ground-station latitude | 40° |
+| Ground-station longitude | -75° |
+
+## 5. Simulation Outputs
+
+The MATLAB script generates four plots:
+
+1. **Inertial Orbit:** Three-dimensional spacecraft trajectory in the ECI reference frame.
+2. **Topocentric Orbit:** Spacecraft trajectory expressed in local East-North-Up coordinates relative to the ground station.
+3. **Earth-Fixed Orbit:** Three-dimensional spacecraft trajectory in the rotating Earth-fixed reference frame.
+4. **Ground Track:** Spacecraft geocentric latitude and longitude throughout the simulation.
+
+## 6. Software Requirements
+
+- MATLAB
+- No additional toolboxes are required.
+
+## 7. How to Run
+
+1. Download or clone this repository.
+2. Open MATLAB.
+3. Navigate to the MATLAB source-code directory.
+4. Run the main `.m` script.
+5. The simulation figures will be generated automatically.
+
+## 8. Model Assumptions and Limitations
+
+- The spacecraft follows an ideal Keplerian two-body orbit.
+- Earth's gravitational field is assumed to be spherical; perturbations such as J2 are not included.
+- Atmospheric drag and other non-gravitational forces are neglected.
+- Earth's rotation is modeled using a constant angular velocity.
+- The ground station and Earth are represented using a spherical Earth approximation.
+- The ground-track latitude is geocentric rather than geodetic.
+- The simulation visualizes spacecraft-ground-station geometry but does not calculate communication link budgets or explicitly determine visibility periods.
+
+## 9. Author
+
+**Ali Moradi-Feli**
+
+M.Sc. in Space Engineering
+
+Research Interests: Orbital Mechanics, Spacecraft Dynamics and Control, Autonomous Systems, and Intelligent Control.
+
